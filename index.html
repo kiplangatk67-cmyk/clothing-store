@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <title>Clothing Store</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      margin: 0;
+      text-align: center;
+    }
+
+    header {
+      background: black;
+      color: white;
+      padding: 20px;
+    }
+
+    .cart {
+      background: #222;
+      color: white;
+      padding: 10px;
+      font-size: 18px;
+    }
+
+    .products {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      width: 200px;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+    }
+
+    button {
+      background: green;
+      color: white;
+      padding: 8px;
+      border: none;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    button:hover {
+      background: darkgreen;
+    }
+
+    .remove-btn {
+      background: red;
+    }
+
+    .remove-btn:hover {
+      background: darkred;
+    }
+
+    .cart-box {
+      background: white;
+      margin: 10px auto;
+      width: 300px;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+      text-align: left;
+    }
+
+    .checkout-btn {
+      background: blue;
+      margin-top: 10px;
+      padding: 10px;
+      width: 200px;
+    }
+
+    .checkout-btn:hover {
+      background: darkblue;
+    }
+
+    .popup {
+      display: none;
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 20px;
+      box-shadow: 0 0 20px black;
+      border-radius: 10px;
+      width: 300px;
+    }
+
+    .popup button {
+      margin-top: 10px;
+      background: black;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🛍️ My Clothing Store</h1>
+  </header>
+
+  <div class="cart">
+    Cart Items: <span id="cartCount">0</span>
+  </div>
+
+  <h2>Products</h2>
+
+  <div class="products">
+
+    <div class="card">
+      <h3>Men T-Shirt</h3>
+      <p>KSh 500</p>
+      <button onclick="addToCart('Men T-Shirt', 500)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <h3>Women Dress</h3>
+      <p>KSh 1200</p>
+      <button onclick="addToCart('Women Dress', 1200)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <h3>Sneakers</h3>
+      <p>KSh 2500</p>
+      <button onclick="addToCart('Sneakers', 2500)">Add to Cart</button>
+    </div>
+
+  </div>
+
+  <h2>Your Cart</h2>
+
+  <div id="cartList" class="cart-box">
+    Cart is empty
+  </div>
+
+  <button class="checkout-btn" onclick="checkout()">Checkout</button>
+
+  <div class="popup" id="popup">
+    <h3>Order Summary 🧾</h3>
+    <p id="summary"></p>
+    <button onclick="closePopup()">Close</button>
+  </div>
+
+  <script>
+    let cart = [];
+
+    function addToCart(item, price) {
+      cart.push({ item, price });
+      updateCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      document.getElementById("cartCount").innerText = cart.length;
+
+      let cartBox = document.getElementById("cartList");
+
+      if (cart.length === 0) {
+        cartBox.innerHTML = "Cart is empty";
+        return;
+      }
+
+      let html = "<ul>";
+
+      for (let i = 0; i < cart.length; i++) {
+        html += `
+          <li>
+            ${cart[i].item} - KSh ${cart[i].price}
+            <button class="remove-btn" onclick="removeFromCart(${i})">Remove</button>
+          </li>
+        `;
+      }
+
+      html += "</ul>";
+
+      cartBox.innerHTML = html;
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+
+      let total = 0;
+      let summaryText = "";
+
+      for (let i = 0; i < cart.length; i++) {
+        summaryText += cart[i].item + " - KSh " + cart[i].price + "<br>";
+        total += cart[i].price;
+      }
+
+      summaryText += "<br><b>Total: KSh " + total + "</b>";
+
+      document.getElementById("summary").innerHTML = summaryText;
+      document.getElementById("popup").style.display = "block";
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
